@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:3000
+
+### Welcome page (static HTML)
+GET {{baseUrl}}/
+
+### List all books (200)
+GET {{baseUrl}}/books
+
+### Find a book (200 if a book with id 1 exists, 404 otherwise)
+GET {{baseUrl}}/books/1
+
+### Find missing book (404 with JSON)
+GET {{baseUrl}}/books/999999
+
+### Id that is not a number (404 with JSON)
+GET {{baseUrl}}/books/abc
+
+# Manuel will add POST, DELETE and unknown-endpoint requests.
