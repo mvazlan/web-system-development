@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+
+### Welcome page
+GET {{baseUrl}}/
+
+### All books
+GET {{baseUrl}}/books
+
+### One book (if the seed generated id 1)
+GET {{baseUrl}}/books/1
+
+### Create a book
+# @name createBook
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "Test Book",
+  "author": "Test Author",
+  "year": 2024
+}
+
+### Get the new book
+GET {{baseUrl}}/books/{{createBook.response.body.id}}
+
+### Delete the new book
+DELETE {{baseUrl}}/books/{{createBook.response.body.id}}
+
+### Unknown route (404)
+GET {{baseUrl}}/not-existing
+
+### Invalid book (400)
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Test Author",
+  "year": 2024
+}
+
+### Invalid ID (404)
+GET {{baseUrl}}/books/abc

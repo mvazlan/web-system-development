@@ -1,4 +1,5 @@
-import db from '../db.js'
+import bookModel from '../models/bookModel.js'
+import { bookSchema } from '../db/bookSchema.js'
 
 // Largest value a PostgreSQL INTEGER/SERIAL column can hold.
 const MAX_INT = 2147483647
@@ -16,14 +17,14 @@ export function parseId(value) {
 
 // GET /books -> 200 and an array of books.
 export async function getBooks(request, response) {
-  const books = await db.getBooks()
+  const books = await bookModel.getBooks()
   return response.status(200).json(books)
 }
 
 // GET /books/:id -> 200 and one book, or JSON error 404.
 export async function getBookById(request, response) {
   const id = parseId(request.params.id)
-  const book = id === null ? undefined : await db.getBookById(id)
+  const book = id === null ? undefined : await bookModel.getBookById(id)
 
   if (!book) {
     return response.status(404).json({ error: 'book not found' })
@@ -32,4 +33,25 @@ export async function getBookById(request, response) {
   return response.status(200).json(book)
 }
 
-// TODO (Manuel): createBook (POST /books) and deleteBook (DELETE /books/:id).
+// POST /books -> 201 or 400. PostgreSQL generates the id.
+export async function createBook(request, response) {
+  const validation = bookSchema.safeParse(request.body ?? {})
+  if (!validation.success) {
+    return response.status(400).json({ error: validation.error.issues[0].message })
+  }
+  const newBook = await bookModel.createBook(validation.data)
+  return response.status(201).json(newBook)
+}
+
+// DELETE /books/:id -> 204 when deleted, 404 when missing.
+export async function deleteBook(request, response) {
+  const id = parseId(request.params.id)
+  if (id === null) {
+    return response.status(404).json({ error: 'book not found' })
+  }
+  const deleted = await bookModel.deleteBook(id)
+  if (!deleted) {
+    return response.status(404).json({ error: 'book not found' })
+  }
+  return response.status(204).end()
+}
