@@ -1,0 +1,14 @@
+{
+  "name": "module-07-authentication",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.1.0",
+    "zod": "^4.0.0"
+  }
+}
