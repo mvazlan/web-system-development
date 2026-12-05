@@ -58,3 +58,8 @@ export async function login(request, response) {
 
   return response.status(200).json({ token, username: user.username });
 }
+
+// Parte de Marcos: GET /profile (la identidad la pone requireAuth).
+export function getProfile(request, response) {
+  return response.status(200).json({ id: request.user.id, username: request.user.username });
+}

@@ -1,5 +1,6 @@
 import express from 'express';
-import { signUp, login } from './controllers/authController.js';
+import { signUp, login, getProfile } from './controllers/authController.js';
+import { requireAuth } from './middlewares/authMiddleware.js';
 
 const app = express();
 
@@ -8,8 +9,9 @@ app.use(express.json());
 // Parte de Manuel: registro de usuarios.
 app.post('/signup', signUp);
 
-// Parte de Marcos: inicio de sesión.
+// Parte de Marcos: inicio de sesión y ruta protegida.
 app.post('/login', login);
+app.get('/profile', requireAuth, getProfile);
 
 // Errores expresados siempre como JSON.
 app.use((request, response) => {
