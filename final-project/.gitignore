@@ -1,0 +1,12 @@
+# Dependencias y compilaciones
+**/node_modules/
+**/dist/
+
+# Credenciales y configuración local
+**/.env
+!**/.env.example
+
+# Archivos temporales
+.DS_Store
+*.log
+.vscode/
